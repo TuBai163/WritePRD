@@ -1,0 +1,45 @@
+# {{ title }}
+
+## 摘要
+
+{{ summary }}
+
+## 正文
+
+{{ content }}
+
+## 已确认事实
+{% if facts %}
+{% for item in facts %}
+- {{ item }}
+{% endfor %}
+{% else %}
+- 无
+{% endif %}
+
+## 假设
+{% if assumptions %}
+{% for item in assumptions %}
+- {{ item }}
+{% endfor %}
+{% else %}
+- 无
+{% endif %}
+
+## 风险
+{% if risks %}
+{% for item in risks %}
+- {{ item }}
+{% endfor %}
+{% else %}
+- 无
+{% endif %}
+
+## 待确认事项
+{% if open_questions %}
+{% for item in open_questions %}
+- {{ item.question }}{% if item.default_assumption %}（默认假设：{{ item.default_assumption }}）{% endif %}{% if item.blocking %} [阻塞]{% endif %}
+{% endfor %}
+{% else %}
+- 无
+{% endif %}

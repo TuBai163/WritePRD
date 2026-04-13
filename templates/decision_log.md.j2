@@ -1,0 +1,11 @@
+# 决策权衡记录
+
+{% if reviews %}{% for item in reviews %}## {{ item.stage }} / {{ item.result }}
+
+- 摘要：{{ item.summary }}
+- 问题：{% if item.issues %}{{ item.issues | join("；") }}{% else %}无{% endif %}
+- 证据：{% if item.evidence %}{{ item.evidence | join("；") }}{% else %}无{% endif %}
+- 建议：{% if item.recommendations %}{{ item.recommendations | join("；") }}{% else %}无{% endif %}
+
+{% endfor %}{% else %}当前无决策权衡记录。
+{% endif %}

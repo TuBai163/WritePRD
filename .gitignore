@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+pytest_tmp/
+.pytest_tmp/
+pytest-cache-files-*/
+runs/test_*/
+*.egg-info/
+build/
+dist/
+prds/
+runs/
+docs/
+codex/

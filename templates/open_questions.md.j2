@@ -1,0 +1,17 @@
+# Open Questions
+{% if questions %}
+{% for item in questions %}
+## {{ loop.index }}. {{ item.question }}
+
+- id: {{ item.question_id }}
+- stage: {{ item.stage }}
+- impact: {{ item.impact }}
+- blocking: {{ "yes" if item.blocking else "no" }}
+- options: {% if item.options %}{{ item.options | join(" / ") }}{% else %}none{% endif %}
+- default_assumption: {{ item.default_assumption or "none" }}
+- updated_at: {{ item.updated_at }}
+
+{% endfor %}
+{% else %}
+No open questions.
+{% endif %}

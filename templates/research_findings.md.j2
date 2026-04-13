@@ -1,0 +1,21 @@
+# Research Findings
+
+{% if findings %}{% for item in findings %}
+## {{ item.stage }} / {{ item.source }}
+
+- query: {{ item.query }}
+- question: {{ item.question or "none" }}
+- recommendation: {{ item.recommendation or "none" }}
+- alternatives: {% if item.alternatives %}{{ item.alternatives | join("; ") }}{% else %}none{% endif %}
+- reasoning: {{ item.reasoning_summary or "none" }}
+- source_tier: {{ item.source_tier }}
+{% if item.citations %}
+### Citations
+{% for citation in item.citations %}
+- [{{ citation.source_tier }}] {{ citation.title }} - {{ citation.url }}
+  {{ citation.snippet or "no snippet" }}
+{% endfor %}
+{% endif %}
+
+{% endfor %}{% else %}No research findings recorded.
+{% endif %}

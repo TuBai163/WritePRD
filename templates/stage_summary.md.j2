@@ -1,0 +1,12 @@
+# 阶段冻结摘要
+
+{% if summaries %}{% for item in summaries %}## {{ item.stage }}
+
+- 状态：{{ item.status }}
+- 摘要：{{ item.summary }}
+- 假设：{% if item.assumptions %}{{ item.assumptions | join("；") }}{% else %}无{% endif %}
+- 风险：{% if item.risks %}{{ item.risks | join("；") }}{% else %}无{% endif %}
+- 时间：{{ item.timestamp }}
+
+{% endfor %}{% else %}当前无阶段摘要。
+{% endif %}
