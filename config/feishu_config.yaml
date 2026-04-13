@@ -1,7 +1,6 @@
-app_id: cli_a94763e769b8dccc
+app_id: your_app_id
 app_secret_env: FEISHU_APP_SECRET
 receive_id_type: open_id
-receive_id: ou_7d6a0949cd526b4a1961948b8cd18f3b
+receive_id: your_receive_id
 message_template_name: default_confirmation
 webhook_verification_token_env: FEISHU_VERIFICATION_TOKEN
-

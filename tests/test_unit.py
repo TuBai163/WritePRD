@@ -47,13 +47,22 @@ def test_dotenv_is_loaded(monkeypatch: pytest.MonkeyPatch) -> None:
     root = make_root(make_test_root("dotenv"))
     monkeypatch.delenv("WRITEPRD_MODEL_API_KEY_ENV", raising=False)
     monkeypatch.delenv("WRITEPRD_FEISHU_APP_SECRET_ENV", raising=False)
+    monkeypatch.delenv("WRITEPRD_FEISHU_APP_ID", raising=False)
+    monkeypatch.delenv("WRITEPRD_FEISHU_RECEIVE_ID", raising=False)
     (root / ".env").write_text(
-        "OPENROUTER_API_KEY=from_dotenv\nFEISHU_APP_SECRET=from_dotenv_secret\n",
+        (
+            "OPENROUTER_API_KEY=from_dotenv\n"
+            "FEISHU_APP_SECRET=from_dotenv_secret\n"
+            "WRITEPRD_FEISHU_APP_ID=cli_from_dotenv\n"
+            "WRITEPRD_FEISHU_RECEIVE_ID=ou_from_dotenv\n"
+        ),
         encoding="utf-8",
     )
     config = load_config(root)
     assert config.model_api_key() == "from_dotenv"
     assert config.feishu_app_secret() == "from_dotenv_secret"
+    assert config.feishu.app_id == "cli_from_dotenv"
+    assert config.feishu.receive_id == "ou_from_dotenv"
 
 
 def test_atomic_write() -> None:

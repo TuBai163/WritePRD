@@ -50,6 +50,8 @@ At minimum, you will usually want:
 OPENROUTER_API_KEY=your_openrouter_api_key
 FEISHU_APP_SECRET=your_feishu_app_secret
 FEISHU_VERIFICATION_TOKEN=your_feishu_verification_token
+WRITEPRD_FEISHU_APP_ID=your_feishu_app_id
+WRITEPRD_FEISHU_RECEIVE_ID=your_feishu_receive_id
 ```
 
 Then adjust these files as needed:
